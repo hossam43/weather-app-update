@@ -67,7 +67,7 @@ h3 {
   overflow-y: scroll;
 }
 .panel form {
-  margin-bottom: 3em;
+  margin-bottom: 1.5em;
 }
 
 #submit {
@@ -85,8 +85,9 @@ h3 {
   transition: 0.4s;
 }
 
-.submit:hover {
-  background-color: #fff !important ;
+#submit:hover,
+#submit:focus-visible {
+  background-color: #fff;
   color: #000;
 }
 
@@ -123,8 +124,39 @@ h3 {
   margin: 3em 0;
 }
 
+.cities li {
+  list-style: none;
+}
+
 .city {
   display: block;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.locate {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  padding: 0.6em 1em;
+  font: inherit;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.locate:hover,
+.locate:focus-visible {
+  background: #fa6d1b;
+  border-color: #fa6d1b;
+}
+
+.status {
+  margin: 1em 0 0;
+  color: #ffd2b8;
 }
 
 .city:hover {

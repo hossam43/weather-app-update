@@ -1,36 +1,64 @@
+// Weather Journal — Express server
+// - Serves the front-end from /website
+// - Proxies OpenWeather so the API key stays on the server (never in the browser)
+// - Keeps the latest journal entry in memory (the original Udacity "projectData" endpoint)
+
+require("dotenv").config();
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+const port = process.env.PORT || 5000;
+const API_KEY = process.env.OPENWEATHER_API_KEY;
+const OWM_URL = "https://api.openweathermap.org/data/2.5/weather";
+
+if (!API_KEY) {
+  console.warn("⚠  OPENWEATHER_API_KEY is not set — copy .env.example to .env and add your key.");
+}
+
 // Setup empty JS object to act as endpoint for all routes
 let projectData = {};
-// Require Express to run server and routes
-const express = require("express");
-const app = express();
 
-// Start up an instance of app
-console.log("");
-/* Middleware*/
-const bodyParser = require("body-parser");
-//Here we are configuring express to use body-parser as middle-ware.
-app.use(bodyParser.json());
-// Cors for cross origin allowance
-const cors = require("cors");
+app.use(express.json());
 app.use(cors());
-// Initialize the main project folder
 app.use(express.static("website"));
-// Setup Server
-const port = 5000;
-app.listen(port, () => {
-  console.log(`server is running on port ${port}`);
+
+// GET /api/weather?q=Paris   or   /api/weather?lat=..&lon=..
+app.get("/api/weather", async (req, res) => {
+  const { q, lat, lon } = req.query;
+  if (!q && !(lat && lon)) {
+    return res.status(400).json({ message: "Provide a city (q) or coordinates (lat, lon)." });
+  }
+  if (!API_KEY) {
+    return res.status(500).json({ message: "Server is missing OPENWEATHER_API_KEY." });
+  }
+
+  const params = new URLSearchParams({ appid: API_KEY, units: "metric" });
+  if (q) params.set("q", q);
+  else { params.set("lat", lat); params.set("lon", lon); }
+
+  try {
+    const response = await fetch(`${OWM_URL}?${params}`);
+    const data = await response.json();
+    // OpenWeather returns { cod, message } on errors (e.g. "city not found")
+    res.status(response.status).json(data);
+  } catch (error) {
+    console.error("OpenWeather request failed:", error.message);
+    res.status(502).json({ message: "Weather service is unreachable. Try again later." });
+  }
 });
-//Defines a route for handling POST requests to "/addweather"
-app.post("/addweather", function (req, res) {
-  // It assigns the request body (containing weather data) to the projectData
+
+// POST /addweather — save the latest entry
+app.post("/addweather", (req, res) => {
   projectData = req.body;
-  console.log(req.body);
-  //the server sends a response containing the updated projectData back to the client who made the request.
   res.send(projectData);
 });
 
-// Defines a route for handling GET requests to "/getweather"
+// GET /getweather — read the latest entry
 app.get("/getweather", (req, res) => {
-  console.log(projectData);
   res.send(projectData);
+});
+
+app.listen(port, () => {
+  console.log(`Server is running on http://localhost:${port}`);
 });
