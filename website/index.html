@@ -3,37 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Add font awsome -->
+    <!-- Font Awesome -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
     />
-    <!-- add google font -->
+    <!-- Google Fonts -->
     <link
       href="https://fonts.googleapis.com/css?family=Oswald:400,600,700|Ranga:400,700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
-    <title>Document</title>
+    <title>Weather Journal</title>
+    <meta name="description" content="Live weather for any city or your current location." />
   </head>
   <body>
     <div class="weather-app" id="weather-app">
       <div class="container">
         <div class="tempDiv">
-          <h1 class="temp" id="temp"></h1>
+          <h1 class="temp" id="temp" aria-live="polite"></h1>
         </div>
-        <!-- london and date -->
+        <!-- city and date -->
         <div class="city-time">
           <h1 class="name" id="name"></h1>
           <small>
             <span class="time-date" id="time-date"></span>
           </small>
         </div>
-        <!-- icon and condation -->
+        <!-- icon and condition -->
         <div id="weather">
           <img
             src="./icons/day/01d.png"
-            alt="Loading..."
+            alt=""
             id="icon"
             class="icon"
             width="50"
@@ -43,34 +44,41 @@
         </div>
       </div>
       <div class="panel">
-        <!-- <form action="" id="locationInput">
-          <input type="text" class="search" placeholder="Search Location" />
-        
-        </form> -->
-        <input
-          type="text"
-          class="search"
-          id="search"
-          placeholder="Search Location"
-        />
-
-        <button type="submit" id="submit">
-          <i class="fas fa-search"></i>
+        <form id="search-form" role="search">
+          <input
+            type="text"
+            class="search"
+            id="search"
+            placeholder="Search Location"
+            aria-label="City name"
+            autocomplete="off"
+          />
+          <button type="submit" id="submit" aria-label="Search">
+            <i class="fas fa-search"></i>
+          </button>
+        </form>
+        <button type="button" id="locate" class="locate">
+          <i class="fas fa-location-arrow"></i> Use my location
         </button>
+        <p id="status" class="status" role="status" hidden></p>
         <ul class="cities">
-          <li class="city">New Yourk</li>
-          <li class="city">Calfornia</li>
-          <li class="city">Paris</li>
-          <li class="city">Tokyo</li>
+          <li><button type="button" class="city" data-city="New York">New York</button></li>
+          <li><button type="button" class="city" data-city="Los Angeles">Los Angeles</button></li>
+          <li><button type="button" class="city" data-city="Paris">Paris</button></li>
+          <li><button type="button" class="city" data-city="Tokyo">Tokyo</button></li>
         </ul>
         <ul class="details">
           <h4>Weather Details</h4>
+          <li>
+            <span>Feels like</span>
+            <span class="feels-like" id="feels-like"></span>
+          </li>
           <li>
             <span>Cloudy</span>
             <span class="cloud" id="clouds"></span>
           </li>
           <li>
-            <span>Humadity</span>
+            <span>Humidity</span>
             <span class="humidity" id="humidity"></span>
           </li>
           <li>

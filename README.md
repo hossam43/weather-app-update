@@ -1,35 +1,73 @@
-# Weather-Journal App Project 🌦
+# Weather Journal App 🌦
 
-## Overview
-
-Create an interactive web app that utilizes asynchronous communication with Web APIs and user data to dynamically update the user interface. This project focuses on building a weather journal application that provides real-time weather information based on user input.
+A weather app that fetches live conditions from the OpenWeather API through a small Express server and updates the UI dynamically. The background and icons change with the weather and with day or night in the searched city.
 
 ![project Image](./website/Images/finalOutput/finalOut.jpg)
 
 ## Features
 
-- **Dynamic UI Updates**: The app dynamically updates the user interface based on the city, time, and current weather conditions ☁.
+- **Search any city** (button or Enter key), or tap one of the quick-city shortcuts
+- **📍 Use my location**: weather for your current coordinates through the browser Geolocation API
+- **Day / night aware UI**: backgrounds and icons follow the city's local day or night 🌫
 
 ![data Image](./website/Images/finalOutput/night-cloud.png)
 
-- **Time-Sensitive UI**: Depending on whether it's day or night, the UI adapts to provide a visually appropriate experience. For example, if it's raining at night, the UI will reflect this with corresponding icons and styles 🌫.
+- **Local time of the searched city**, calculated from the API's timezone offset (not your computer's clock)
+- **Weather details**: feels like, cloud cover, humidity and wind in km/h
+- **Remembers your last city** between visits
+- **Friendly errors**: an unknown city or network problem shows a message instead of failing silently
 
 ![data Image](./website/Images/finalOutput/day-cloud.png)
 
-- **Weather Icons**: The application includes weather icons 🌤
+## How it works
 
-![data Image](./website/Images/finalOutput/day-fog.png)
+```
+Browser ──GET /api/weather?q=city──► Express server ──► OpenWeather API
+   │                                   (API key lives here, in .env)
+   ├──POST /addweather  (save journal entry)
+   └──GET  /getweather  (read it back → update UI)
+```
 
-## Instructions
+The API key is kept on the server. The browser only talks to your own server, so the key is never shipped to visitors.
 
-Follow the steps outlined in the project to modify the `server.js` and `website/app.js` files. Refer to `index.html` for element references, and once you complete the project steps, use `style.css` to customize the appearance of your application 📅.
+## Getting Started
 
-![data Image](./website/Images//finalOutput/data.JPG)
+Requirements: **Node.js 18+**
 
-## Creadits
+```bash
+git clone https://github.com/hossam43/weather-app-update.git
+cd weather-app-update
+npm install
+cp .env.example .env        # then paste your OpenWeather key into .env
+npm run dev                 # or: npm start
+```
 
-Weather app project is the second project in the Professional Front-End Web Development Nanodegree Program provided by Udacity
+Open **http://localhost:5000**.
+
+Get a free API key at [openweathermap.org](https://home.openweathermap.org/api_keys).
+
+## Project Structure
+
+```
+weather-app-update/
+├── server.js          # Express: static files + OpenWeather proxy + journal routes
+├── .env.example       # copy to .env and add your key
+└── website/
+    ├── index.html
+    ├── style.css
+    ├── app.js         # fetch → post → update UI
+    ├── icons/         # day / night weather icons
+    └── Images/        # day / night backgrounds
+```
+
+## Tech
+
+HTML, CSS, vanilla JavaScript (async/await, Fetch, Geolocation), Node.js, Express.
+
+## Credits
+
+The Weather Journal app is the second project in Udacity's Professional Front-End Web Development Nanodegree.
 
 ## Author
 
-Name: Hossam Ayman
+Hossam Ayman · [Portfolio](https://master--hossam-ayman.netlify.app/) · [GitHub](https://github.com/hossam43)
